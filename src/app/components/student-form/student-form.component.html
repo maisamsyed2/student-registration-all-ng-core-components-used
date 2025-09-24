@@ -1,0 +1,32 @@
+<div class="card">
+  <h2>{{ student.id ? 'Edit Student' : 'Add Student' }}</h2>
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <div class="form-row">
+      <label>Name</label>
+      <input name="name" [(ngModel)]="student.name" #nameModel="ngModel" required appUppercase />
+      <div class="error" *ngIf="nameModel.invalid && nameModel.touched">Name is required</div>
+    </div>
+
+    <div class="form-row">
+      <label>Email</label>
+      <input type="email" name="email" [(ngModel)]="student.email" #emailModel="ngModel" required />
+      <div class="error" *ngIf="emailModel.invalid && emailModel.touched">Valid email required</div>
+    </div>
+
+    <div class="form-row">
+      <label>Course</label>
+      <select name="course" [(ngModel)]="student.course" #courseModel="ngModel" required>
+        <option value="" disabled>Select course</option>
+        <option value="Angular Basics">Angular Basics</option>
+        <option value="Advanced Angular">Advanced Angular</option>
+        <option value="TypeScript">TypeScript</option>
+      </select>
+      <div class="error" *ngIf="courseModel.invalid && courseModel.touched">Course is required</div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="f.invalid">{{ student.id ? 'Update' : 'Add' }} Student</button>
+      <button type="button" (click)="cancelEdit()" *ngIf="student.id">Cancel</button>
+    </div>
+  </form>
+</div>

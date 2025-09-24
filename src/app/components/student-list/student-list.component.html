@@ -1,0 +1,23 @@
+<div class="card">
+  <h2>Student List ({{ students.length }})</h2>
+  <table *ngIf="students.length; else empty">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.name | capitalize }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+        <td>
+          <button (click)="edit(s)">Edit</button>
+          <button (click)="remove(s.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #empty>
+    <p>No students yet. Go to "Add Student" to create one.</p>
+  </ng-template>
+</div>
